@@ -15,6 +15,11 @@ profile:
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 
+honors_awards: |
+  - **ECCV Spotlight (Top 1.6% of submissions)**, 2026: VIPS recognized as a Spotlight paper at ECCV 2026.
+  - **ICCV Highlight (Top 2.3% of submissions)**, 2025: IMMP recognized as a Highlight paper at ICCV 2025.
+  - **Qualcomm Innovation Fellowship Korea (QIFK) Finalist**, 2025: Selected as a finalist for an innovative Ph.D. research proposal.
+
 academic_service: |
   - **Conference Reviewer**
     - NeurIPS 2026
