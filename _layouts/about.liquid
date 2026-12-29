@@ -64,6 +64,23 @@ layout: default
       {% include selected_papers.liquid %}
     {% endif %}
 
+    <!-- Manuscripts under review (CV format) -->
+    {% if page.manuscripts_under_review %}
+      <h2>Manuscripts Under Review</h2>
+      <div class="publications no-thumbnails">
+        {% bibliography --file under_review --group_by none %}
+      </div>
+    {% endif %}
+
+    <!-- Publications by year (CV format) -->
+    {% if page.publications_by_year %}
+      <h2>
+        <a href="{{ '/publications/' | relative_url }}" style="color: inherit">Publications</a>
+        <span class="pub-count">{% include publications_total.liquid %}</span>
+      </h2>
+      {% include publications_by_year.liquid %}
+    {% endif %}
+
     <!-- Honors and awards -->
     {% if page.honors_awards %}
       <h2>Honors &amp; Awards</h2>

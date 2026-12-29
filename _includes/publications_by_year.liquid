@@ -1,0 +1,33 @@
+{% comment %}
+  Publications in the CV format: one block per year, newest first, each with its
+  first-author / co-author counts. Everything is read from _bibliography/papers.bib:
+  a paper counts as first-author when the site owner's name carries the co-first
+  mark (*) or stands first in the author list.
+{% endcomment %}
+{% assign self_last = site.scholar.last_name | first %}
+{% assign self_first = site.scholar.first_name | first %}
+{% assign first_year = include.first_year | default: 2025 %}
+{% assign this_year = site.time | date: '%Y' | plus: 0 %}
+<div class="publications publications-by-year">
+  {% for y in (first_year..this_year) reversed %}
+    {% capture n_all %}{% bibliography_count --query @*[year={{ y }}] %}{% endcapture %}
+    {% assign n_all = n_all | strip | plus: 0 %}
+    {% if n_all > 0 %}
+      {% capture n_first %}{% bibliography_count --query @*[year={{ y }} && author ~= {{ self_last }}\*. {{ self_first }}|^{{ self_last }}. {{ self_first }}] %}{% endcapture %}
+      {% assign n_first = n_first | strip | plus: 0 %}
+      {% assign n_co = n_all | minus: n_first %}
+      <h3 class="pub-year">
+        {{ y }}
+        <span class="pub-count">
+          {%- capture counts -%}
+            {%- if n_first > 0 -%}{{ n_first }} first-author{%- endif -%}
+            {%- if n_first > 0 and n_co > 0 -%}, {% endif -%}
+            {%- if n_co > 0 -%}{{ n_co }} co-author{%- endif -%}
+          {%- endcapture -%}
+          ({{ counts | strip }})
+        </span>
+      </h3>
+      {% bibliography --group_by none --query @*[year={{ y }}] %}
+    {% endif %}
+  {% endfor %}
+</div>

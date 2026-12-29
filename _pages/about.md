@@ -13,7 +13,9 @@ profile:
     # <p>123 your address street</p>
     # <p>Your City, State 12345</p>
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
+selected_papers: false # the old "Selected Publications" list (papers marked as "selected={true}")
+manuscripts_under_review: true # CV format: lists _bibliography/under_review.bib
+publications_by_year: true # CV format: lists _bibliography/papers.bib by year with first-author / co-author counts
 
 honors_awards: |
   - **ECCV Spotlight (Top 1.6% of submissions)**, 2026: VIPS recognized as a Spotlight paper at ECCV 2026.
@@ -44,7 +46,7 @@ Hi! I’m a first-year Ph.D. student in VILAB at KAIST, advised by Prof. Kuk-Jin
 
 My goal is to build autonomous agents capable of both high-level reasoning and low-level control. My current research spans `skills for AI agents`, `VLA`, and `on-policy distillation`.
 
-I’m looking for industry research internships in agentic AI and robot learning. Feel free to reach out by [email](mailto:dlrldnjs@kaist.ac.kr) or on [LinkedIn](https://www.linkedin.com/in/giwon-lee-515911336/).
+I’m looking for industry research internships in agentic AI and robot learning. Feel free to reach out by [email](mailto:dlrldnjs@kaist.ac.kr) or on [LinkedIn](https://www.linkedin.com/in/giwon-lee-515911336/). Here is my [CV](/assets/pdf/GiwonLee_CV.pdf).
 
 <!-- Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](http://reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
 

@@ -1,0 +1,9 @@
+{%- comment -%} "(7 first-author, 2 co-author)" over all of papers.bib; same rule as publications_by_year.liquid {%- endcomment -%}
+{%- assign self_last = site.scholar.last_name | first -%}
+{%- assign self_first = site.scholar.first_name | first -%}
+{%- capture n_all -%}{% bibliography_count --query @* %}{%- endcapture -%}
+{%- assign n_all = n_all | strip | plus: 0 -%}
+{%- capture n_first -%}{% bibliography_count --query @*[author ~= {{ self_last }}\*. {{ self_first }}|^{{ self_last }}. {{ self_first }}] %}{%- endcapture -%}
+{%- assign n_first = n_first | strip | plus: 0 -%}
+{%- assign n_co = n_all | minus: n_first -%}
+({{ n_first }} first-author, {{ n_co }} co-author)

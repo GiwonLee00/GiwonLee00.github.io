@@ -117,6 +117,12 @@
               {% endif %}
             {% endif %}
           {% endfor %}
+          {% if site.cv_pdf %}
+            <!-- CV (PDF) -->
+            <li class="nav-item">
+              <a class="nav-link" href="{{ site.cv_pdf | relative_url }}" target="_blank" rel="noopener">cv</a>
+            </li>
+          {% endif %}
           {% if site.search_enabled %}
             <!-- Search -->
             <li class="nav-item">

@@ -719,6 +719,13 @@ footer.sticky-bottom {
     }
   }
 
+  h3.pub-year {
+    font-size: 1.4rem;
+    font-style: italic;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
   h2.bibliography {
     color: var(--global-divider-color);
     border-top: 1px solid var(--global-divider-color);
@@ -1421,5 +1428,23 @@ figure.cover {
   /* mouse over link */
   a.cover-link:hover {
     color: #23212d !important;
+  }
+}
+
+// first-author / co-author counts next to the publication headings (CV format)
+.pub-count {
+  color: var(--global-text-color-light);
+  display: inline-block; // on a narrow screen the whole "(…)" moves to the next line
+  font-size: 0.65em;
+  font-weight: 400;
+}
+
+// a paper list without thumbnails (manuscripts under review): text starts at the left edge, as in the CV
+.publications.no-thumbnails {
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
+
+  ol.bibliography li .abbr {
+    display: none;
   }
 }
